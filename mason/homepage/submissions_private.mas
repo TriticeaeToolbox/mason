@@ -23,11 +23,13 @@
 
 % }
 
-    <p>If you have <strong>genotype data</strong> you would like to add to this database, you can either:</p>
+    <p>If you have <strong>genotype data</strong> you would like to add to this database, you can:</p>
     <ul>
         <li>Go to the <a href="/breeders/genotyping_projects">Manage &gt; Genotyping Projects</a> page to upload your data directly to the database</li>
+% if ( $c->config->{allow_file_submissions} ) {
         <span style="margin: 10px 0; display: block;">OR</span>
         <li>Have us upload the data by filling out the <a href="/submit/geno">Genotype Data Submission Form</a> and uploading your .vcf file.</li>
+% }
     </ul>
     <p>If you already have genotyping data on this database that you want transferred to the production database, <a href="/contact/form">contact us</a> and let us know which project you want transferred.</p>
 
