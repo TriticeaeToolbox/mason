@@ -1,10 +1,32 @@
 <div class="panel panel-primary">
+    <div class="panel-heading">Add Data</div>
+    <div class="panel-body">
+        <p>If you have <strong>phenotype data</strong> that you want to <strong>add to this database:</strong></p>
+        <ul>
+            <li>Review the <a href="/help/phenotype_upload_workflow">Phenotype Upload Instructions</a> for a step-by-step guide on uploading data.</li>
+% if ( $c->config->{allow_file_submissions} ) {
+            <span style="margin: 10px 0; display: block;">OR</span>
+            <li><a href="/submit/pheno">Submit your data to T3 curators</a> to have us format and upload your data</li>
+% }
+        </ul>
+        <p>If you have <strong>genotype data</strong> that you want to <strong>add to this database:</strong></p>
+        <ul>
+            <li>Go to the <a href="/breeders/genotyping_projects">Manage &gt; Genotyping Projects</a> page to upload your data directly to the database</li>
+% if ( $c->config->{allow_file_submissions} ) {
+            <span style="margin: 10px 0; display: block;">OR</span>
+            <li>Have us upload the data by filling out the <a href="/submit/geno">Genotype Data Submission Form</a> and uploading your .vcf file.</li>
+% }
+        </ul>
+    </div>
+</div>
+
+<div class="panel panel-primary">
     <div class="panel-heading">Submit Data</div>
     <div class="panel-body">
 
 % if ( $c->config->{allow_trial_submissions} ) {
 
-        <p>If you have trials on this database that you want to submit to the production database, you can do so by either:
+        <p>If you have <strong>phenotype data</strong> on this database that you want to <strong>transfer to the production database</strong>, you can do so by either:
             <ul>
                 <li>Clicking the <strong>Submit Trial</strong> button on the trial detail page of each trial you want to submit</li>
                 <span style="margin: 10px 0; display: block;">OR</span>
@@ -14,7 +36,7 @@
 
 % } else {
 
-        <p>If you have trials on this database that you want to submit to the production database, you can:
+        <p>If you have <strong>phenotype data</strong> on this database that you want to <strong>transfer to the production database</strong>, you can:
             <ol>
                 <li>Export your data from the Manage > Download Using Lists page for each data type</li>
                 <li>Go to the production database at <a href="<% our $T3_PRODUCTION_URL %>"><% $T3_PRODUCTION_URL %></a> and submit your trials there.</li>
@@ -22,6 +44,8 @@
         </p>
 
 % }
+
+    <p>If you already have <strong>genotyping data</strong> on this database that you want to <strong>transfer to the production database</strong>, <a href="/contact/form">contact us</a> and let us know which project you want transferred.</p>
 
     </div>
 </div>
